@@ -1,6 +1,16 @@
 # n8n-nodes-contextqa
 
-Native ContextQA REST API node for n8n. This is a **development package**, not an n8n-verified node. The supplied OpenAPI contract was used to implement the requests. Build, lint, and mocked safety tests pass. The package has also been loaded into an isolated n8n 2.44.6 runtime; authenticated live REST validation remains pending a scoped non-production token.
+Native ContextQA REST API node for n8n. Version 0.1.0 is available on [npm](https://www.npmjs.com/package/n8n-nodes-contextqa/v/0.1.0) for self-hosted evaluation. n8n Cloud verification and authenticated live REST validation are pending.
+
+## Start with an existing run
+
+1. In an isolated self-hosted n8n instance, install `n8n-nodes-contextqa` version `0.1.0` using the [community nodes installation guide](https://docs.n8n.io/integrations/community-nodes/installation/).
+2. Import [Review an existing ContextQA run](examples/review-existing-run.json) and select a scoped ContextQA API credential. For the credential check and run lookup, use `TEST_PLANS_READ` and `TEST_PLAN_RESULTS_READ`.
+3. Enter a known run ID from the corresponding non-production workspace. Execute once and inspect the run ID, status, and verdict. Only a completed run with a passing verdict and executed tests should be considered for promotion.
+
+This exercise reads a result without starting a new paid run. To explore how CI handles pass, failure, empty result, and timeout without credentials, try the [release-gate simulation](https://github.com/indivatools/contextqa-ci/blob/190f9f0fc886b03c82a4deb76d36ebe401abba25/docs/devrel/README.md).
+
+[See ContextQA’s workflow integrations](https://contextqa.com/integrations/?utm_source=n8n&utm_medium=developer_docs&utm_campaign=contextqa_devrel_2026q4&utm_content=community_node_quickstart).
 
 ## Operations
 
@@ -41,12 +51,11 @@ For self-hosted development, build and load this package in an isolated n8n inst
 
 ## Distribution status
 
-Source preparation does not install a public integration. Before npm release and verification submission:
+A package on npm and an n8n-verified node are separate distribution milestones. Before submitting for n8n verification:
 
 1. Complete authenticated tests with a non-production workspace and capture redacted results.
-2. Set the npm owner and trusted publisher for this repository; do not share long-lived npm tokens.
-3. Publish with GitHub Actions provenance, following https://docs.n8n.io/connect/create-nodes/deploy-your-node/submit-community-nodes/ .
-4. Submit through the n8n Creator Portal, then wait for review. Do not claim verification before approval.
+2. Confirm the organization’s npm owner and trusted publisher settings. Use the repository’s provenance workflow for subsequent releases.
+3. Submit through the n8n Creator Portal, following the [official community-node submission guide](https://docs.n8n.io/integrations/creating-nodes/deploy/submit-community-nodes/), and wait for n8n’s approval.
 
 Public API collection: https://www.postman.com/deep-2dbadbf7-2980737/workspace/contextqa-api-mcp
 
